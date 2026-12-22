@@ -88,7 +88,7 @@ def test_finish_rule():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
 
-    assert scenario.is_finished(world) == False
+    assert not scenario.is_finished(world)
     
     world.step(dt = 1/240)
     ball = world.get_body("ball")
@@ -96,12 +96,12 @@ def test_finish_rule():
     max_steps = 2000
     steps = 0
     while ball.position.y > 0 and steps < max_steps:
-        assert scenario.is_finished(world) == False
+        assert not scenario.is_finished(world)
         world.step(dt = 1/240)
         steps += 1
 
     assert ball.position.y <= 0
-    assert scenario.is_finished(world) == True
+    assert scenario.is_finished(world)
 
 
 

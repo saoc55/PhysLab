@@ -43,7 +43,7 @@ class SimulationRunner:
 
     def advance(self, real_seconds: float) -> int:
         """Advance the simulation by real_seconds, returning the number of steps performed."""
-        if self.paused == True or self.finished == True:
+        if self.paused or self.finished:
             return 0
 
         available_time = self.carried_time + real_seconds
@@ -66,7 +66,7 @@ class SimulationRunner:
 
 
     def step_once(self) -> None:
-        if self.finished == True:
+        if self.finished:
             return None
 
         self._step_runner()
@@ -75,13 +75,13 @@ class SimulationRunner:
         self.paused =True
 
     def resume(self) -> None:
-        if self.finished == True:
+        if self.finished:
             return None
         else:
             self.paused = False
 
     def toggle_pause(self) -> None:
-        if self.paused == True:
+        if self.paused:
             self.resume()
         else:
             self.pause()

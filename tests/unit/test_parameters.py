@@ -11,15 +11,14 @@ from physlab.sim.parameters import Parameter
     ("v0", "Launch speed", "m/s", 0, 50, 20, 0.5, "toggle")
 ])
 def test_parameter_validation_pos(key, label, unit, minimum, maximum, default, step, kind):
-    parameter = Parameter(key= key,
-                          label= label,
-                          unit= unit,
-                          minimum= minimum,
-                          maximum= maximum,
-                          default= default,
-                          step= step,
-                          kind= kind)    
-
+    Parameter(key= key,
+            label= label,
+            unit= unit,
+            minimum= minimum,
+            maximum= maximum,
+            default= default,
+            step= step,
+            kind= kind)    
 
 
 # REVIEW 3: use the six cases from the AC1 Check, each changing ONE field of the valid v0 row:
