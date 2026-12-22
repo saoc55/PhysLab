@@ -7,9 +7,8 @@ from physlab.sim.parameters import Parameter
 
 
 class Scenario(ABC):
-    
-    name:str = ""
-    description:str = ""
+    name: str = ""
+    description: str = ""
 
     @abstractmethod
     def parameters(self) -> list[Parameter]:
@@ -22,13 +21,13 @@ class Scenario(ABC):
     def default_values(self) -> dict[str, float]:
         return {p.key: p.default for p in self.parameters()}
 
-    def is_finished(self, world:World) -> bool:
+    def is_finished(self, world: World) -> bool:
         return False
 
-    def view_bounds(self, values: dict[str, float]) -> tuple[float, float, float, float]:
-        return (-1,-1,20,12)
+    def view_bounds(
+        self, values: dict[str, float]
+    ) -> tuple[float, float, float, float]:
+        return (-1, -1, 20, 12)
 
-    def readouts(self, world:World) -> list[tuple[str, str]]:
+    def readouts(self, world: World) -> list[tuple[str, str]]:
         return []
-
-

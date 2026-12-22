@@ -7,6 +7,7 @@ from physlab.ui.renderer import Point, Renderer
 
 class TkRenderer(Renderer):
     """A renderer that draws on a tkinter canvas"""
+
     def __init__(self, canvas) -> None:
         self._canvas = canvas
 
@@ -27,29 +28,39 @@ class TkRenderer(Renderer):
         x0, y0 = (cx - radius, cy - radius)
         x1, y1 = (cx + radius, cy + radius)
 
-        self._canvas.create_oval(x0, y0, x1, y1, fill= fill, outline= "")
-        
-    def draw_line(self, start: Point, end: Point, colour: str, width: float = 1.0) -> None:
+        self._canvas.create_oval(x0, y0, x1, y1, fill=fill, outline="")
+
+    def draw_line(
+        self, start: Point, end: Point, colour: str, width: float = 1.0
+    ) -> None:
         """Draws a straight line from start to end,width in pixels."""
         x1, y1 = start
         x2, y2 = end
-        self._canvas.create_line(x1, y1, x2, y2, fill = colour, width = width)
+        self._canvas.create_line(x1, y1, x2, y2, fill=colour, width=width)
 
-    def draw_polyline(self, points: list[Point], colour: str, width: float = 1.0) -> None:
+    def draw_polyline(
+        self, points: list[Point], colour: str, width: float = 1.0
+    ) -> None:
         """Draws one connected line through all points, in order. With fewer than 2 pointsit shall draw nothing and notraise"""
         if len(points) < 2:
             return
 
         flat_coords = [coord for p in points for coord in p]
-        self._canvas.create_line(*flat_coords, fill = colour, width = width)
+        self._canvas.create_line(*flat_coords, fill=colour, width=width)
 
-    def draw_arrow(self, start: Point, end: Point, colour: str, width: float = 2.0) -> None:
+    def draw_arrow(
+        self, start: Point, end: Point, colour: str, width: float = 2.0
+    ) -> None:
         """Draws a linefrom start to end with anarrowhead at end."""
         x1, y1 = start
         x2, y2 = end
-        self._canvas.create_line(x1, y1, x2, y2, fill=colour, width=width, arrow=tk.LAST)
+        self._canvas.create_line(
+            x1, y1, x2, y2, fill=colour, width=width, arrow=tk.LAST
+        )
 
     def draw_text(self, position: Point, text: str, colour: str) -> None:
         """Writes textwith its top left corner atposition."""
         x, y = position
-        self._canvas.create_text(x, y, text= text, fill= colour, anchor=tk.NW, font=("Courier", 10))
+        self._canvas.create_text(
+            x, y, text=text, fill=colour, anchor=tk.NW, font=("Courier", 10)
+        )

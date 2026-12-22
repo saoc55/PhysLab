@@ -6,15 +6,14 @@ from physlab.physics.integrators import Integrator, SemiImplicitEuler
 
 
 class World:
-
-    def __init__(self, integrator:Integrator | None = None):
+    def __init__(self, integrator: Integrator | None = None):
         if integrator is None:
             self.integrator = SemiImplicitEuler()
         else:
             self.integrator = integrator
 
-        self._generators:list[ForceGenerator] = list()
-        self._bodies:list[Body] = list()
+        self._generators: list[ForceGenerator] = list()
+        self._bodies: list[Body] = list()
         self.time = 0.0
 
     @property
@@ -25,8 +24,8 @@ class World:
     def generators(self) -> tuple[ForceGenerator, ...]:
         return tuple(self._generators)
 
-#--------------------------------------------------Methods---------------------------------------------------
-    
+    # --------------------------------------------------Methods---------------------------------------------------
+
     def add_body(self, body: Body) -> Body:
         for existing in self._bodies:
             if body.name == existing.name:
@@ -34,13 +33,13 @@ class World:
         self._bodies.append(body)
         return body
 
-    def get_body(self, name:str) -> Body:
+    def get_body(self, name: str) -> Body:
         for body in self._bodies:
             if body.name == name:
                 return body
-        
+
         raise KeyError(f"No body named {name!r}")
-        
+
     def add_force(self, generator: ForceGenerator) -> ForceGenerator:
         for existing in self._generators:
             if generator.label == existing.label:
@@ -48,19 +47,19 @@ class World:
         self._generators.append(generator)
         return generator
 
-    def find_force(self, label:str) -> ForceGenerator | None:
+    def find_force(self, label: str) -> ForceGenerator | None:
         for generator in self._generators:
             if generator.label == label:
                 return generator
         return None
 
-    def step(self, dt:float) -> None:
+    def step(self, dt: float) -> None:
         if dt <= 0:
             raise ValueError("dt must be positive")
 
         for body in self._bodies:
             body.clear_forces()
-        
+
         for generator in self._generators:
             if generator.enabled:
                 generator.apply(self)
@@ -70,15 +69,13 @@ class World:
 
         self.time += dt
 
-    
-    def mechanical_energy(self, body:Body) -> float:
-        kinetic =  body.kinetic_energy()
+    def mechanical_energy(self, body: Body) -> float:
+        kinetic = body.kinetic_energy()
         potential = 0.0
-        
+
         for generator in self._generators:
             if not generator.enabled:
                 continue
             potential += generator.potential_energy(body)
 
         return kinetic + potential
-

@@ -8,7 +8,13 @@ from physlab.sim.scenario import Scenario
 
 
 class SimulationRunner:
-    def __init__(self, scenario: Scenario, dt: float = PHYSICS_DT, max_steps: int = MAX_STEPS_PER_ADVANCE, sample_every: int = 4) -> None:
+    def __init__(
+        self,
+        scenario: Scenario,
+        dt: float = PHYSICS_DT,
+        max_steps: int = MAX_STEPS_PER_ADVANCE,
+        sample_every: int = 4,
+    ) -> None:
 
         # Store constructor arguments
         self.scenario = scenario
@@ -24,20 +30,18 @@ class SimulationRunner:
         self.on_reset: Callable[[], None] | None = None
 
         # Enter reset state
-        self.reset() 
+        self.reset()
 
-    def _step_runner(self)-> None:
-        self.world.step(dt= self.dt)
+    def _step_runner(self) -> None:
+        self.world.step(dt=self.dt)
         self.step_count += 1
 
         if self.step_count % self.sample_every == 0:
             self.recorder.sample(self.world)
 
-
         if self.scenario.is_finished(self.world):
-
             if self.step_count % self.sample_every != 0:
-                self.recorder.sample(self.world) 
+                self.recorder.sample(self.world)
 
             self.finished = True
             self.paused = True
@@ -49,8 +53,8 @@ class SimulationRunner:
 
         available_time = self.carried_time + real_seconds
         steps = 0
-      
-        while available_time >= (self.dt - FLOAT_TOLERANCE) and steps < self.max_steps:        
+
+        while available_time >= (self.dt - FLOAT_TOLERANCE) and steps < self.max_steps:
             self._step_runner()
             steps += 1
             available_time -= self.dt
@@ -63,17 +67,16 @@ class SimulationRunner:
         else:
             self.carried_time = max(0.0, available_time)
 
-        return steps           
-
+        return steps
 
     def step_once(self) -> None:
         if self.finished:
             return None
 
         self._step_runner()
-        
+
     def pause(self) -> None:
-        self.paused =True
+        self.paused = True
 
     def resume(self) -> None:
         if self.finished:
@@ -87,7 +90,7 @@ class SimulationRunner:
         else:
             self.pause()
 
-    def set_value(self, key:str, value: float) -> None:
+    def set_value(self, key: str, value: float) -> None:
 
         parameters = self.scenario.parameters()
 
@@ -96,18 +99,16 @@ class SimulationRunner:
                 self.values[key] = parameter.clamp(value)
                 self.reset()
                 return
-        
+
         raise KeyError(f"key: {key} not existent")
 
-
-    def load_scenario(self,scenario: Scenario) -> None:
+    def load_scenario(self, scenario: Scenario) -> None:
         self.scenario = scenario
         self.values = self.scenario.default_values()
         self.reset()
-        
 
     def reset(self) -> None:
-       
+
         self.world = self.scenario.build(self.values)
         self.recorder.clear()
         self.recorder.sample(self.world)
@@ -120,6 +121,3 @@ class SimulationRunner:
 
         if self.on_reset is not None:
             self.on_reset()
-
-
-        
