@@ -13,7 +13,10 @@ from physlab.sim.scenario import Scenario
 
 class FreeFallDragScenario(Scenario):
     name = "Free fall with drag"
-    description = "A ball dropped from rest speeds up until air drag balances its weight; from then on it falls at the terminal velocity."
+    description = (
+        "A ball dropped from rest speeds up until air drag balances its weight; "
+        "from then on it falls at the terminal velocity."
+    )
 
     def parameters(self) -> list[Parameter]:
         parameters = [

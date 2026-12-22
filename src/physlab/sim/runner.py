@@ -47,7 +47,10 @@ class SimulationRunner:
             self.paused = True
 
     def advance(self, real_seconds: float) -> int:
-        """Advance the simulation by real_seconds, returning the number of steps performed."""
+        """Advance the simulation by real_seconds.
+
+        Returns the number of steps performed.
+        """
         if self.paused or self.finished:
             return 0
 

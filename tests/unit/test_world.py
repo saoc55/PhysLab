@@ -7,7 +7,7 @@ from physlab.physics.integrators import ExplicitEuler, SemiImplicitEuler
 from physlab.physics.world import World
 
 
-# ---------------------------------------------AC1---------------------------------------------
+# --- AC1 ---
 def test_initial_state_default():
     world = World()
 
@@ -24,7 +24,7 @@ def test_initial_state_given():
     assert world.integrator is integrator
 
 
-# ---------------------------------------------Fixture: world with 3 bodies (AC2 to AC6)---------------------------------------------
+# --- Fixture: world with 3 bodies (AC2 to AC6) ---
 @pytest.fixture
 def world():
     world = World()
@@ -36,7 +36,7 @@ def world():
     return world
 
 
-# ---------------------------------------------AC2---------------------------------------------
+# --- AC2 ---
 def test_add_body_returns_body(world):
     body = Body(name="ball", mass=1.0, position=Vector2D(0, 0))
 
@@ -47,7 +47,7 @@ def test_add_body_returns_body(world):
     assert names == ("ball1", "ball2", "ball3", "ball")
 
 
-# ---------------------------------------------AC3---------------------------------------------
+# --- AC3 ---
 def test_unique_body_names(world):
     original = world.get_body("ball1")
 
@@ -58,7 +58,7 @@ def test_unique_body_names(world):
     assert len(world.bodies) == 3
 
 
-# ---------------------------------------------AC4---------------------------------------------
+# --- AC4 ---
 def test_unique_generator_names(world):
     world.add_force(UniformGravity())
 
@@ -78,7 +78,7 @@ def test_unique_generator_names_pos(world):
     assert labels == ("weight", "drag")
 
 
-# ---------------------------------------------AC5---------------------------------------------
+# --- AC5 ---
 def test_get_body_in_empty_world():
     world = World()
 
@@ -97,7 +97,7 @@ def test_get_body_pos(world):
     assert world.get_body("ball4") is body4
 
 
-# ---------------------------------------------AC6---------------------------------------------
+# --- AC6 ---
 def test_find_force(world):
     gravity, drag = UniformGravity(), QuadraticDrag(0.01)
 
@@ -108,7 +108,7 @@ def test_find_force(world):
     assert world.find_force("weight") is gravity
 
 
-# ---------------------------------------------Fixture: 1 kg ball with gravity (AC7 to AC12)---------------------------------------------
+# --- Fixture: 1 kg ball with gravity (AC7 to AC12) ---
 @pytest.fixture
 def world_with_gravity():
     body = Body(name="ball", mass=1.0, position=Vector2D(0, 0))
@@ -120,7 +120,7 @@ def world_with_gravity():
     return world
 
 
-# ---------------------------------------------AC7---------------------------------------------
+# --- AC7 ---
 def test_fresh_forces_each_step(world_with_gravity):
     world_with_gravity.step(dt=0.1)
     world_with_gravity.step(dt=0.1)
@@ -130,7 +130,7 @@ def test_fresh_forces_each_step(world_with_gravity):
     assert ball.forces[0].label == "weight"
 
 
-# ---------------------------------------------AC8---------------------------------------------
+# --- AC8 ---
 def test_disabled_generators(world_with_gravity):
     gravity = world_with_gravity.find_force("weight")
     gravity.enabled = False
@@ -146,7 +146,7 @@ def test_disabled_generators(world_with_gravity):
     assert not ball.forces
 
 
-# ---------------------------------------------AC9---------------------------------------------
+# --- AC9 ---
 @pytest.mark.parametrize(
     "integrator, p_x, p_y, v_x, v_y",
     [(SemiImplicitEuler(), 0, -0.1, 0, -1), (ExplicitEuler(), 0, 0, 0, -1)],
@@ -165,7 +165,7 @@ def test_step_order_and_integrator(world_with_gravity, integrator, p_x, p_y, v_x
     assert ball.velocity.y == pytest.approx(v_y)
 
 
-# ---------------------------------------------AC10--------------------------------------------
+# --- AC10 ---
 def test_time(world_with_gravity):
     for _ in range(240):
         world_with_gravity.step(dt=1 / 240)
@@ -182,7 +182,7 @@ def test_time_neg(world_with_gravity):
     assert world_with_gravity.time == 0.0
 
 
-# ---------------------------------------------AC11--------------------------------------------
+# --- AC11 ---
 @pytest.mark.parametrize(
     "enabled, position, velocity, expected",
     [
@@ -201,7 +201,7 @@ def test_mechanical_energy(world_with_gravity, enabled, position, velocity, expe
     assert world_with_gravity.mechanical_energy(ball) == pytest.approx(expected)
 
 
-# ---------------------------------------------AC12--------------------------------------------
+# --- AC12 ---
 def test_read_only_collections(world_with_gravity):
     bodies = world_with_gravity.bodies
     world_with_gravity.add_body(Body(name="car", mass=2000, position=Vector2D(0, 0)))

@@ -4,7 +4,7 @@ from physlab.core.vector2d import Vector2D
 from physlab.ui.viewport import Viewport
 
 
-# --------------------------------------------AC1------------------------------------------------
+# --- AC1 ---
 @pytest.mark.parametrize(
     "point, expected",
     [
@@ -18,7 +18,7 @@ def test_mapping(point, expected):
     assert viewport.to_screen(point) == expected
 
 
-# --------------------------------------------AC2------------------------------------------------
+# --- AC2 ---
 
 
 @pytest.mark.parametrize(
@@ -34,7 +34,7 @@ def test_inverse(point):
     assert world.y == pytest.approx(point.y, abs=1e-9)
 
 
-# --------------------------------------------AC3------------------------------------------------
+# --- AC3 ---
 
 
 @pytest.mark.parametrize(
@@ -51,7 +51,7 @@ def test_directions(vector, s, expected):
     assert result[1] == pytest.approx(expected[1])
 
 
-# --------------------------------------------AC4------------------------------------------------
+# --- AC4 ---
 @pytest.mark.parametrize(
     "corner, expected",
     [
@@ -80,7 +80,7 @@ def test_fit_validation(x_min, y_min, x_max, y_max):
         viewport.fit(x_min, y_min, x_max, y_max)
 
 
-# --------------------------------------------AC5------------------------------------------------
+# --- AC5 ---
 
 
 def test_constructor_validation():

@@ -24,7 +24,7 @@ class World:
     def generators(self) -> tuple[ForceGenerator, ...]:
         return tuple(self._generators)
 
-    # --------------------------------------------------Methods---------------------------------------------------
+    # --- Methods ---
 
     def add_body(self, body: Body) -> Body:
         for existing in self._bodies:

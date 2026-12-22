@@ -12,7 +12,11 @@ from physlab.sim.scenario import Scenario
 
 class ProjectileScenario(Scenario):
     name = "Projectile"
-    description = "A ball launched at a chosen speed and angle. Without air it follows a parabola; with drag the path is shorter and steeper on the way down."
+    description = (
+        "A ball launched at a chosen speed and angle. "
+        "Without air it follows a parabola; "
+        "with drag the path is shorter and steeper on the way down."
+    )
 
     def parameters(self) -> list[Parameter]:
         parameters = [

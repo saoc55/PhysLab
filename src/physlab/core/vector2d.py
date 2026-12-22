@@ -1,4 +1,3 @@
-# REVIEW 4 (Claude, 2026-10-09). Two small fixes left; with them every Vector2D and Body test passes (checked in a copy).
 from __future__ import annotations
 
 import math
@@ -19,7 +18,7 @@ class Vector2D:
                     f"{name} must be int or float, got {type(value).__name__}"
                 )
 
-    # -------- Class Methods --------------------------
+    # ---  Class Methods  ---
     @classmethod
     def zero(cls) -> Vector2D:
         return cls(0.0, 0.0)
@@ -28,7 +27,7 @@ class Vector2D:
     def from_polar(cls, magnitude: float, angle: float) -> Vector2D:
         return cls(magnitude * math.cos(angle), magnitude * math.sin(angle))
 
-    # ----- OPERATOR OVERLOADING (Instance methods) ----------------
+    # ---  OPERATOR OVERLOADING (Instance methods)  ---
 
     def __add__(self, other: Vector2D) -> Vector2D:
         if not isinstance(other, Vector2D):
@@ -64,7 +63,7 @@ class Vector2D:
     def __str__(self) -> str:
         return f"({self.x:.3f}, {self.y:.3f})"
 
-    # ---------- Methods --------------------------------------------------
+    # ---  Methods  ---
 
     def magnitude(self) -> float:
         return math.hypot(self.x, self.y)

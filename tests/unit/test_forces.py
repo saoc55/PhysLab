@@ -19,7 +19,7 @@ def test_abstract_force_classes_cannot_be_instantiated():
         BodyForce("y")
 
 
-# ---------------- Gravity ---------------------------------
+# ---  Gravity  ---
 
 
 @pytest.mark.parametrize(
@@ -69,7 +69,7 @@ def test_gravity_potential_energy(mass, position, expected):
     assert gravity.potential_energy(body) == pytest.approx(expected)
 
 
-# -------------------- DRAG ----------------------------------
+# ---  DRAG  ---
 
 
 def test_drag_at_rest():

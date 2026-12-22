@@ -4,7 +4,7 @@ from physlab.physics.integrators import ExplicitEuler
 from physlab.sim.scenarios.projectile import ProjectileScenario
 
 
-# ------------------------------------------------------------------AC9-----------------------------------------------------------------------------------
+# --- AC9 ---
 def test_projectile_accuracy():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
@@ -42,7 +42,7 @@ def test_projectile_accuracy():
     assert flight_time == pytest.approx(2.883, rel=0.01)
 
 
-# ------------------------------------------------------------------AC10-----------------------------------------------------------------------------------
+# --- AC10 ---
 def test_energy_conservation():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
@@ -67,7 +67,7 @@ def test_energy_conservation():
     assert landing_energy == pytest.approx(initial_energy, rel=0.01)
 
 
-# ------------------------------------------------------------------AC11-----------------------------------------------------------------------------------
+# --- AC11 ---
 def test_integrator_comparison():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
@@ -92,8 +92,7 @@ def test_integrator_comparison():
     assert landing_energy > initial_energy
 
 
-# ------------------------------------------------------------------AC12-----------------------------------------------------------------------------------
-# REVIEW 3 (optional): helpers usually sit at the top, after the imports, so the tests below read top to bottom.
+# --- AC12 ---
 def _fly(world, dt=1 / 240, max_steps=2000):
 
     ball = world.get_body("ball")

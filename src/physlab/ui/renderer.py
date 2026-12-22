@@ -23,30 +23,42 @@ class Renderer(ABC):
 
     @abstractmethod
     def clear(self) -> None:
-        """Each subclass shall eraseeverything drawn so far."""
+        """Each subclass shall erase everything drawn so far."""
 
     @abstractmethod
     def draw_circle(self, center: Point, radius: float, fill: str) -> None:
-        """Each subclass shall draw a circlefilled with colour fill ("#rrggbb"),with no outline, centred atcenter, radius in pixels"""
+        """Each subclass shall draw a circle filled with colour fill ("#rrggbb").
+
+        No outline, centred at center, radius in pixels.
+        """
 
     @abstractmethod
     def draw_line(
         self, start: Point, end: Point, colour: str, width: float = 1.0
     ) -> None:
-        """Each subclass shall draw astraight line from start to end,width in pixels."""
+        """Each subclass shall draw a straight line from start to end.
+
+        Width in pixels.
+        """
 
     @abstractmethod
     def draw_polyline(
         self, points: list[Point], colour: str, width: float = 1.0
     ) -> None:
-        """Each subclass shall draw oneconnected line through all points,in order. With fewer than 2 pointsit shall draw nothing and notraise"""
+        """Each subclass shall draw one connected line through all points, in order.
+
+        With fewer than 2 points it shall draw nothing and not raise.
+        """
 
     @abstractmethod
     def draw_arrow(
         self, start: Point, end: Point, colour: str, width: float = 2.0
     ) -> None:
-        """Each subclass shall draw a linefrom start to end with anarrowhead at end."""
+        """Each subclass shall draw a line from start to end.
+
+        It ends in an arrowhead at end.
+        """
 
     @abstractmethod
     def draw_text(self, position: Point, text: str, colour: str) -> None:
-        """Each subclass shall write textwith its top left corner atposition."""
+        """Each subclass shall write text with its top left corner at position."""

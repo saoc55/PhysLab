@@ -12,11 +12,17 @@ class Scenario(ABC):
 
     @abstractmethod
     def parameters(self) -> list[Parameter]:
-        """Every adjustable input of this scenario, as Parameter objects. Same list, same order on every call."""
+        """Every adjustable input of this scenario, as Parameter objects.
+
+        Same list, same order on every call.
+        """
 
     @abstractmethod
     def build(self, values: dict[str, float]) -> World:
-        """A new World at t = 0, built from values (one number per Parameter key). Never reuses an old world."""
+        """A new World at t = 0, built from values (one number per Parameter key).
+
+        Never reuses an old world.
+        """
 
     def default_values(self) -> dict[str, float]:
         return {p.key: p.default for p in self.parameters()}

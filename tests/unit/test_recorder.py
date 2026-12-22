@@ -54,7 +54,6 @@ def test_sampling(world):
     assert times_b == pytest.approx([0.0, 0.1, 0.2])
 
 
-# REVIEW 9 (optional): the "collect the times of a body" loop now appears four times. One helper at the top would cut it.
 def test_bounded_history(world):
     recorder = Recorder(max_samples=5)
     for _ in range(8):

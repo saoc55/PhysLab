@@ -3,7 +3,7 @@ import pytest
 from physlab.sim.parameters import Parameter
 from physlab.sim.scenarios.projectile import ProjectileScenario
 
-# -----------------------------------------------------------------AC4-------------------------------------------------------------
+# --- AC4 ---
 
 
 def test_parameter_list():
@@ -91,7 +91,7 @@ def test_default_parameter_values():
     }
 
 
-# -----------------------------------------------------AC5--------------------------------------------------------------------
+# --- AC5 ---
 
 
 def test_new_world_per_build():
@@ -109,7 +109,7 @@ def test_new_world_per_build():
     assert world2.time == pytest.approx(0.1)
 
 
-# --------------------------------------------------AC6------------------------------------------------------
+# --- AC6 ---
 def test_drag_settings():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
@@ -127,7 +127,7 @@ def test_drag_settings():
     assert tuple(gens) == ("weight", "drag")
 
 
-# --------------------------------------------------AC7------------------------------------------------------
+# --- AC7 ---
 def test_launch_state():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
@@ -144,7 +144,7 @@ def test_launch_state():
     assert ball.velocity.y == pytest.approx(14.142, abs=1e-3)
 
 
-# --------------------------------------------------AC8------------------------------------------------------
+# --- AC8 ---
 def test_finish_rule():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
