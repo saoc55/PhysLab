@@ -1,10 +1,11 @@
 
 import pytest
-from physlab.physics.world import World
-from physlab.physics.integrators import SemiImplicitEuler, ExplicitEuler
-from physlab.physics.body import Body
+
 from physlab.core.vector2d import Vector2D
-from physlab.physics.forces import UniformGravity, QuadraticDrag
+from physlab.physics.body import Body
+from physlab.physics.forces import QuadraticDrag, UniformGravity
+from physlab.physics.integrators import ExplicitEuler, SemiImplicitEuler
+from physlab.physics.world import World
 
 
 #---------------------------------------------AC1---------------------------------------------

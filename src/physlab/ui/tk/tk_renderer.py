@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 import tkinter as tk
+
 from physlab.ui.renderer import Point, Renderer
+
 
 class TkRenderer(Renderer):
     """A renderer that draws on a tkinter canvas"""

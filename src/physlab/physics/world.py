@@ -1,11 +1,11 @@
 from __future__ import annotations
+
 from physlab.physics.body import Body
 from physlab.physics.forces import ForceGenerator
 from physlab.physics.integrators import Integrator, SemiImplicitEuler
 
 
-
-class World():
+class World:
 
     def __init__(self, integrator:Integrator | None = None):
         if integrator is None:

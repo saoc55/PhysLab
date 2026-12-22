@@ -1,7 +1,7 @@
 import pytest
 
-from physlab.sim.scenarios.projectile import ProjectileScenario
 from physlab.physics.integrators import ExplicitEuler
+from physlab.sim.scenarios.projectile import ProjectileScenario
 
 
 #------------------------------------------------------------------AC9-----------------------------------------------------------------------------------

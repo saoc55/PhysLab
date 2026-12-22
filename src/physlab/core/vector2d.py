@@ -1,9 +1,10 @@
 # REVIEW 4 (Claude, 2026-10-09). Two small fixes left; with them every Vector2D and Body test passes (checked in a copy).
 from __future__ import annotations
-from physlab.core.constants import FLOAT_TOLERANCE
-from dataclasses import dataclass
-import math
 
+import math
+from dataclasses import dataclass
+
+from physlab.core.constants import FLOAT_TOLERANCE
 
 
 @dataclass(frozen=True)

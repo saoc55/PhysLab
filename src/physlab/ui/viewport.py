@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from physlab.core.vector2d import Vector2D
+
 
 class Viewport:
     def __init__(self, width_px: int, height_px: int, pixels_per_meter: float = 20.0, origin_px: tuple[float, float] = (40.0, 560.0)) -> None:

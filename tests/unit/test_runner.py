@@ -1,7 +1,9 @@
 import pytest
+
 from physlab.sim.runner import SimulationRunner
 from physlab.sim.scenarios.free_fall_drag import FreeFallDragScenario
 from physlab.sim.scenarios.projectile import ProjectileScenario
+
 
 @pytest.fixture
 def scenario():

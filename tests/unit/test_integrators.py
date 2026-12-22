@@ -1,7 +1,8 @@
 import pytest
+
 from physlab.core.vector2d import Vector2D
-from physlab.physics.integrators import Integrator, ExplicitEuler, SemiImplicitEuler
 from physlab.physics.body import Body
+from physlab.physics.integrators import ExplicitEuler, Integrator, SemiImplicitEuler
 
 
 @pytest.mark.parametrize("integrator_class", [ExplicitEuler, SemiImplicitEuler])

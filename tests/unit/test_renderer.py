@@ -4,7 +4,6 @@ from physlab.ui.renderer import Renderer
 from tests.conftest import FakeRenderer
 
 
-
 def test_abstract_renderer():
     with pytest.raises(TypeError):
         Renderer()

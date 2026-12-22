@@ -1,9 +1,16 @@
 from __future__ import annotations
-from physlab.core.vector2d import Vector2D
-from physlab.core.constants import STANDARD_GRAVITY, AIR_DENSITY, SPHERE_DRAG_COEFFICIENT
-from physlab.physics.body import Body
+
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
+
+from physlab.core.constants import (
+    AIR_DENSITY,
+    SPHERE_DRAG_COEFFICIENT,
+    STANDARD_GRAVITY,
+)
+from physlab.core.vector2d import Vector2D
+from physlab.physics.body import Body
+
 if TYPE_CHECKING:
     from physlab.physics.world import World
 

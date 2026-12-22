@@ -1,8 +1,8 @@
 from __future__ import annotations
-from abc import ABC, abstractmethod
-from physlab.core.vector2d import Vector2D
-from physlab.physics.body import Body
 
+from abc import ABC, abstractmethod
+
+from physlab.physics.body import Body
 
 
 class Integrator(ABC):

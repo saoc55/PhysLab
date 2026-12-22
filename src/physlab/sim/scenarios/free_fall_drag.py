@@ -1,12 +1,15 @@
 from __future__ import annotations
+
 import math
+
 from physlab.core.constants import AIR_DENSITY, STANDARD_GRAVITY
 from physlab.core.vector2d import Vector2D
 from physlab.physics.body import Body
 from physlab.physics.forces import QuadraticDrag, UniformGravity
 from physlab.physics.world import World
-from physlab.sim.scenario import Scenario
 from physlab.sim.parameters import Parameter
+from physlab.sim.scenario import Scenario
+
 
 class FreeFallDragScenario(Scenario):
 

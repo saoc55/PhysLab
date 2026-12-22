@@ -1,6 +1,8 @@
 """AppliedForce, Body. Spec: doc sections 5.3, 5.4, ticket P1-03."""
 from __future__ import annotations
+
 from dataclasses import dataclass, field
+
 from physlab.core.vector2d import Vector2D
 
 

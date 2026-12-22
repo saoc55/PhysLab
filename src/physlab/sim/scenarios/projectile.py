@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import math
+
 from physlab.core.vector2d import Vector2D
 from physlab.physics.body import Body
-from physlab.sim.scenario import Scenario
-from physlab.sim.parameters import Parameter
-from physlab.physics.forces import UniformGravity, QuadraticDrag
+from physlab.physics.forces import QuadraticDrag, UniformGravity
 from physlab.physics.world import World
+from physlab.sim.parameters import Parameter
+from physlab.sim.scenario import Scenario
+
 
 class ProjectileScenario(Scenario):
 

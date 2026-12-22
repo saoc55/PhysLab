@@ -1,7 +1,9 @@
-import pytest
 import dataclasses
+
+import pytest
+
 from physlab.core.vector2d import Vector2D
-from physlab.physics.body import Body, AppliedForce
+from physlab.physics.body import AppliedForce, Body
 
 
 @pytest.fixture
@@ -76,7 +78,7 @@ def test_clearing(body, forces):
 ])
 def test_body_attribute_validation(name, mass, radius):
     with pytest.raises(ValueError):
-        body = Body(name= name, mass= mass, position=Vector2D(0, 0), radius= radius)
+        Body(name= name, mass= mass, position=Vector2D(0, 0), radius= radius)
         
 
 

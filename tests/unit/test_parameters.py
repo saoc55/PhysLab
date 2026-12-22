@@ -1,4 +1,5 @@
 import pytest
+
 from physlab.sim.parameters import Parameter
 
 

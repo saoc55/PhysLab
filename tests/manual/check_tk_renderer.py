@@ -1,6 +1,6 @@
 import tkinter as tk
-from physlab.ui.tk import tk_renderer
 
+from physlab.ui.tk import tk_renderer
 
 window = tk.Tk()
 canvas = tk.Canvas(window, width = 900, height = 600, bg = "#FFFFFF")

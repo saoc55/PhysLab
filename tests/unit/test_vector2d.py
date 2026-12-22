@@ -1,10 +1,12 @@
 # REVIEW 4 (Claude, 2026-10-09). All 14 ACs now have tests. Three small fixes below.
-import pytest
+import dataclasses
 import math
 import operator
-import dataclasses
+
+import pytest
+
 from physlab.core.vector2d import Vector2D
-from physlab.core.constants import FLOAT_TOLERANCE
+
 
 @pytest.mark.parametrize("x, y",[
     (1,2),
@@ -240,7 +242,7 @@ def test_scalar_operations_do_not_modify_vector(op, ax, ay, scalar):
 def test_negation_does_not_modify_vector():
     a = Vector2D(1, -2)
 
-    -a
+    _ = -a
 
     assert a.x == 1
     assert a.y == -2

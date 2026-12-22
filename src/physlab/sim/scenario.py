@@ -1,7 +1,10 @@
 from __future__ import annotations
+
+from abc import ABC, abstractmethod
+
 from physlab.physics.world import World
 from physlab.sim.parameters import Parameter
-from abc import ABC, abstractmethod
+
 
 class Scenario(ABC):
     

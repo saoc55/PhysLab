@@ -1,10 +1,15 @@
-import pytest
-import dataclasses
 from types import SimpleNamespace
+
+import pytest
+
 from physlab.core.vector2d import Vector2D
 from physlab.physics.body import Body
-from physlab.physics.forces import ForceGenerator, BodyForce, UniformGravity, QuadraticDrag
-
+from physlab.physics.forces import (
+    BodyForce,
+    ForceGenerator,
+    QuadraticDrag,
+    UniformGravity,
+)
 
 
 def test_abstract_force_classes_cannot_be_instantiated():

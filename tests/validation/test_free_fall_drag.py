@@ -3,7 +3,7 @@ import math
 import pytest
 
 from physlab.core.constants import AIR_DENSITY, STANDARD_GRAVITY
-from physlab.sim import scenarios 
+from physlab.sim import scenarios
 from physlab.sim.scenarios.free_fall_drag import FreeFallDragScenario
 from physlab.sim.scenarios.projectile import ProjectileScenario
 

@@ -1,9 +1,7 @@
 import pytest
-from physlab.core.vector2d import Vector2D
+
 from physlab.sim.parameters import Parameter
 from physlab.sim.scenarios.projectile import ProjectileScenario
-
-
 
 #-----------------------------------------------------------------AC4-------------------------------------------------------------
 

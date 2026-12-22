@@ -1,5 +1,6 @@
 from __future__ import annotations
-from typing import Callable
+
+from collections.abc import Callable
 
 from physlab.core.constants import FLOAT_TOLERANCE, MAX_STEPS_PER_ADVANCE, PHYSICS_DT
 from physlab.sim.recorder import Recorder

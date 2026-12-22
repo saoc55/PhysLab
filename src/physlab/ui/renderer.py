@@ -1,6 +1,7 @@
 from __future__ import annotations
-from abc import ABC, abstractmethod 
-from typing import TypeAlias, Final
+
+from abc import ABC, abstractmethod
+from typing import Final, TypeAlias
 
 Point: TypeAlias = tuple[float, float]
 

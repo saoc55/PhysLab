@@ -1,5 +1,7 @@
-import pytest
 from dataclasses import FrozenInstanceError
+
+import pytest
+
 from physlab.core.vector2d import Vector2D
 from physlab.physics.body import Body
 from physlab.physics.world import World

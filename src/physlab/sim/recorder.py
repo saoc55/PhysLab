@@ -1,9 +1,11 @@
 from __future__ import annotations
+
 from collections import deque
 from dataclasses import dataclass
 
 from physlab.core.vector2d import Vector2D
 from physlab.physics.world import World
+
 
 @dataclass(frozen=True)
 class Sample:

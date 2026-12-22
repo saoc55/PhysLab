@@ -1,12 +1,10 @@
 from __future__ import annotations
-from abc import ABC, abstractmethod
-from dataclasses import dataclass
 
-from physlab.physics.world import World
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class Parameter():
+class Parameter:
     key:str # v0
     label:str # launch speed
     unit:str # m/s, °, 
