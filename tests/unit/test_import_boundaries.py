@@ -17,6 +17,7 @@ def source_files() -> list[tuple[tuple[str, ...], str]]:
 
 
 def find_violations(files: list[tuple[tuple[str, ...], str]], modules: tuple[str, ...]) -> list[str]:
+    #from physlab import ui still gets through
     violations = []
     
     for parts, text in files:
@@ -37,6 +38,24 @@ def test_tkinter_only_in_ui_tk() -> None:
     assert result == [], f"tkinter imported outside ui/tk: {result}"
 
                     
-            
+def test_non_ui_files() -> None:
+    files = source_files()
+
+    non_ui_files = [(parts, text) for parts, text in files if parts[2] in ("core", "physics", "sim")]
+    result = find_violations(non_ui_files, ("physlab.ui",))
+    assert result == [], f"core, physics or sim imports ui: {result}"
+
+def test_core_imports() -> None:
+    files = source_files()
+
+    core_files = [(parts, text) for parts, text in files if parts[2] == "core"]
+    result = find_violations(core_files, ("physlab.physics", "physlab.sim"))
+    assert result == [], f"core imports physics or sim: {result}"
 
 
+def test_physics_imports() -> None:
+    files = source_files()
+
+    physics_files = [(parts, text) for parts, text in files if parts[2] == "physics"]
+    result = find_violations(physics_files, ("physlab.sim",))
+    assert result == [], f"physics imports sim: {result}"
