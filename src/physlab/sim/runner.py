@@ -29,7 +29,7 @@ class SimulationRunner:
         self.recorder = Recorder()
         self.on_reset: Callable[[], None] | None = None
 
-        self.step_count: int = "0"
+        self.step_count: int = 0
         self.carried_time: float = 0.0
 
         # Enter reset state
