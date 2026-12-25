@@ -37,7 +37,14 @@ class Viewport:
     ) -> tuple[float, float]:
         return (vector.x * px_per_unit, -(vector.y * px_per_unit))
 
-    def fit(self, x_min, y_min, x_max, y_max, margin_px: float = 40.0) -> None:
+    def fit(
+        self,
+        x_min: float,
+        y_min: float,
+        x_max: float,
+        y_max: float,
+        margin_px: float = 40.0,
+    ) -> None:
         if x_max <= x_min or y_max <= y_min:
             raise ValueError("Max values must be larger than min values")
 
