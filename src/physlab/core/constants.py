@@ -1,6 +1,6 @@
 from __future__ import annotations
-from typing import Final
 
+from typing import Final
 
 STANDARD_GRAVITY: Final[float]=9.81  # m/s^2
 AIR_DENSITY: Final[float]=1.225  # kg/m^3
