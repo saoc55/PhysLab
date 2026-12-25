@@ -29,7 +29,7 @@ class ForceGenerator(ABC):
 
 
 class BodyForce(ForceGenerator):
-    def apply(self, world) -> None:
+    def apply(self, world: World) -> None:
 
         for body in world.bodies:
             body.add_force(self.label, self.force_on(body))
@@ -51,7 +51,7 @@ class UniformGravity(BodyForce):
     def force_on(self, body: Body) -> Vector2D:
         return Vector2D(0, -body.mass * self.g)
 
-    def potential_energy(self, body) -> float:
+    def potential_energy(self, body: Body) -> float:
         return body.mass * self.g * body.position.y
 
 

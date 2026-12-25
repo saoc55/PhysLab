@@ -11,7 +11,7 @@ class Vector2D:
     x: float
     y: float
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         for name, value in (("x", self.x), ("y", self.y)):
             if isinstance(value, bool) or not isinstance(value, (int, float)):
                 raise TypeError(

@@ -8,7 +8,7 @@ from physlab.physics.integrators import Integrator, SemiImplicitEuler
 class World:
     def __init__(self, integrator: Integrator | None = None):
         if integrator is None:
-            self.integrator = SemiImplicitEuler()
+            self.integrator: Integrator = SemiImplicitEuler()
         else:
             self.integrator = integrator
 

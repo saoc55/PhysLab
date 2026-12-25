@@ -8,7 +8,7 @@ from physlab.ui.renderer import Point, Renderer
 class TkRenderer(Renderer):
     """A renderer that draws on a tkinter canvas"""
 
-    def __init__(self, canvas) -> None:
+    def __init__(self, canvas: tk.Canvas) -> None:
         self._canvas = canvas
 
     @property
