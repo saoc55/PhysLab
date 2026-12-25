@@ -1,10 +1,10 @@
 import pytest
 
-from physlab.sim.scenarios.projectile import ProjectileScenario
 from physlab.physics.integrators import ExplicitEuler
+from physlab.sim.scenarios.projectile import ProjectileScenario
 
 
-#------------------------------------------------------------------AC9-----------------------------------------------------------------------------------
+# --- AC9 ---
 def test_projectile_accuracy():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
@@ -15,10 +15,9 @@ def test_projectile_accuracy():
     steps = 0
     apex = 0
 
-    world.step(dt = 1/240)
-    
-    while ball.position.y > 0 and steps < max_steps:
+    world.step(dt=1 / 240)
 
+    while ball.position.y > 0 and steps < max_steps:
         if ball.position.y > apex:
             apex = ball.position.y
 
@@ -26,7 +25,7 @@ def test_projectile_accuracy():
         previous_x = ball.position.x
         previous_time = world.time
 
-        world.step(dt =1/240)
+        world.step(dt=1 / 240)
         steps += 1
 
     assert ball.position.y <= 0
@@ -41,9 +40,9 @@ def test_projectile_accuracy():
     assert apex == pytest.approx(10.19, rel=0.01)
     assert landing_x == pytest.approx(40.77, rel=0.01)
     assert flight_time == pytest.approx(2.883, rel=0.01)
-   
 
-#------------------------------------------------------------------AC10-----------------------------------------------------------------------------------
+
+# --- AC10 ---
 def test_energy_conservation():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
@@ -56,10 +55,10 @@ def test_energy_conservation():
     max_steps = 2000
     steps = 0
 
-    world.step(dt=1/240)
+    world.step(dt=1 / 240)
 
     while ball.position.y > 0 and steps < max_steps:
-        world.step(dt=1/240)
+        world.step(dt=1 / 240)
         steps += 1
 
     landing_energy = world.mechanical_energy(ball)
@@ -68,7 +67,7 @@ def test_energy_conservation():
     assert landing_energy == pytest.approx(initial_energy, rel=0.01)
 
 
-#------------------------------------------------------------------AC11-----------------------------------------------------------------------------------
+# --- AC11 ---
 def test_integrator_comparison():
     scenario = ProjectileScenario()
     world = scenario.build(scenario.default_values())
@@ -81,21 +80,21 @@ def test_integrator_comparison():
     max_steps = 2000
     steps = 0
 
-    world.step(dt=1/240)
+    world.step(dt=1 / 240)
 
     while ball.position.y > 0 and steps < max_steps:
-        world.step(dt=1/240)
+        world.step(dt=1 / 240)
         steps += 1
 
     landing_energy = world.mechanical_energy(ball)
 
     assert ball.position.y <= 0
     assert landing_energy > initial_energy
-    
-#------------------------------------------------------------------AC12-----------------------------------------------------------------------------------
-# REVIEW 3 (optional): helpers usually sit at the top, after the imports, so the tests below read top to bottom.
-def _fly(world, dt = 1/240, max_steps = 2000):
-    
+
+
+# --- AC12 ---
+def _fly(world, dt=1 / 240, max_steps=2000):
+
     ball = world.get_body("ball")
 
     world.step(dt=dt)
@@ -119,7 +118,6 @@ def _fly(world, dt = 1/240, max_steps = 2000):
 
     return landing_x
 
-    
 
 def test_drag_effect():
     scenario = ProjectileScenario()
@@ -134,4 +132,3 @@ def test_drag_effect():
     range_with_drag = _fly(world2)
 
     assert range_with_drag < range_no_drag
-

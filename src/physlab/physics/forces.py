@@ -1,11 +1,19 @@
 from __future__ import annotations
-from physlab.core.vector2d import Vector2D
-from physlab.core.constants import STANDARD_GRAVITY, AIR_DENSITY, SPHERE_DRAG_COEFFICIENT
-from physlab.physics.body import Body
+
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
+
+from physlab.core.constants import (
+    AIR_DENSITY,
+    SPHERE_DRAG_COEFFICIENT,
+    STANDARD_GRAVITY,
+)
+from physlab.core.vector2d import Vector2D
+from physlab.physics.body import Body
+
 if TYPE_CHECKING:
     from physlab.physics.world import World
+
 
 class ForceGenerator(ABC):
     def __init__(self, label: str) -> None:
@@ -16,7 +24,6 @@ class ForceGenerator(ABC):
     def apply(self, world: World) -> None:
         """Add this generator's forces to the bodies it affects."""
 
-    
     def potential_energy(self, body: Body) -> float:
         return 0.0
 
@@ -26,7 +33,7 @@ class BodyForce(ForceGenerator):
 
         for body in world.bodies:
             body.add_force(self.label, self.force_on(body))
-    
+
     @abstractmethod
     def force_on(self, body: Body) -> Vector2D:
         """Force on one body in N."""
@@ -47,8 +54,11 @@ class UniformGravity(BodyForce):
     def potential_energy(self, body) -> float:
         return body.mass * self.g * body.position.y
 
+
 class QuadraticDrag(BodyForce):
-    def __init__(self, area:float, rho:float = AIR_DENSITY, cd: float = SPHERE_DRAG_COEFFICIENT) -> None:
+    def __init__(
+        self, area: float, rho: float = AIR_DENSITY, cd: float = SPHERE_DRAG_COEFFICIENT
+    ) -> None:
         super().__init__("drag")
 
         if area <= 0:
@@ -57,15 +67,17 @@ class QuadraticDrag(BodyForce):
             raise ValueError("Rho must be larger or equal to zero")
         if cd < 0:
             raise ValueError("cd must be larger or equal to zero")
-        
-        self.area = area #m2
-        self.rho = rho #kg/m3
-        self.cd = cd 
+
+        self.area = area  # m2
+        self.rho = rho  # kg/m3
+        self.cd = cd
 
     def force_on(self, body: Body) -> Vector2D:
         if body.velocity.is_zero():
             return Vector2D.zero()
-        
-        return -1 * (0.5 * self.rho * self.cd * self.area * body.velocity.magnitude()) * body.velocity
-        
-        
+
+        return (
+            -1
+            * (0.5 * self.rho * self.cd * self.area * body.velocity.magnitude())
+            * body.velocity
+        )

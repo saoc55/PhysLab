@@ -9,8 +9,13 @@ description = "Classical physics simulator and learning tool"
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "ruff"]
 
+[tool.ruff] 
+line-length = 88
+
+[tool.ruff.lint] 
+select = ["E", "F", "I", "UP", "B"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
