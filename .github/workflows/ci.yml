@@ -33,7 +33,7 @@ jobs:
                 python -m pip install -e ".[dev]"
 
             - name: Run tests
-              run: python -m pytest -q
+              run: python -m pytest -q --cov
         
     ruff:
         name: ruff 
