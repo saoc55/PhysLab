@@ -9,7 +9,7 @@ description = "Classical physics simulator and learning tool"
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "mypy"]
+dev = ["pytest", "ruff", "mypy", "pytest-cov"]
 
 [tool.ruff] 
 line-length = 88
@@ -20,6 +20,16 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 files = ["src"]
 strict = true
+
+[tool.coverage.run]
+source = ["physlab"]
+branch = true
+#tk code needs a window and is checked by hand (test/manual)
+omit = ["src/physlab/ui/tk/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
 
 [tool.setuptools.packages.find]
 where = ["src"]
