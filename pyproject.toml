@@ -29,7 +29,7 @@ omit = ["src/physlab/ui/tk/*"]
 
 [tool.coverage.report]
 show_missing = true
-fail_under = 90
+fail_under = 99
 
 [tool.setuptools.packages.find]
 where = ["src"]
