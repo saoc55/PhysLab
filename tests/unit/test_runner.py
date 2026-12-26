@@ -11,6 +11,18 @@ def scenario():
     return scenario
 
 
+def full_run(runner):
+
+    runner.resume()
+
+    max_calls = 500
+    for _ in range(max_calls):
+        if runner.finished:
+            break
+        else:
+            runner.advance(3)
+
+
 def test_initial_state(scenario):
 
     runner = SimulationRunner(scenario)
@@ -77,6 +89,46 @@ def test_single_step(scenario):
     assert runner.paused is False
 
 
+def test_no_advance_after_pause(scenario):
+
+    runner = SimulationRunner(scenario)
+    runner.resume()
+    runner.pause()
+
+    assert runner.paused
+    assert runner.advance(1.0) == 0
+
+
+def test_toggle_pauses_runner(scenario):
+
+    runner = SimulationRunner(scenario)
+    runner.resume()
+    assert not runner.paused
+
+    runner.toggle_pause()
+    assert runner.paused
+
+
+def test_toggle_resumes_paused_runner(scenario):
+
+    runner = SimulationRunner(scenario)
+    assert runner.paused
+
+    runner.toggle_pause()
+    assert not runner.paused
+
+
+def test_toggle_keeps_paused_after_finish(scenario):
+
+    runner = SimulationRunner(scenario)
+    full_run(runner)
+    assert runner.paused
+    assert runner.scenario.is_finished(runner.world)
+
+    runner.toggle_pause()
+    assert runner.paused
+
+
 def test_parameter_change():
 
     runner = SimulationRunner(ProjectileScenario())
@@ -98,14 +150,8 @@ def test_parameter_change():
 def test_finish(scenario):
 
     runner = SimulationRunner(scenario)
-    runner.resume()
 
-    max_calls = 500
-    for _ in range(max_calls):
-        if runner.finished:
-            break
-        else:
-            runner.advance(3)
+    full_run(runner)
 
     assert runner.finished is True
     assert runner.paused is True
@@ -154,3 +200,14 @@ def test_sampling_rate(scenario):
         runner.step_once()
 
     assert len(runner.recorder.samples("ball")) == 3
+
+
+def test_final_sample_after_finish(scenario):
+
+    runner = SimulationRunner(scenario, sample_every=1000000)
+
+    full_run(runner)
+
+    assert runner.finished
+    assert len(runner.recorder.samples("ball")) == 2
+    assert runner.recorder.samples("ball")[-1].time == runner.world.time
