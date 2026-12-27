@@ -55,6 +55,7 @@ def test_addition_sums_components(a, b, expected):
         (operator.sub, Vector2D(3, 4), "b"),
         (operator.mul, Vector2D(1, 2), "b"),
         (operator.mul, Vector2D(1, 2), Vector2D(4, 5)),
+        (operator.mul, "b", Vector2D(1, 2)),
         (operator.truediv, Vector2D(1, 2), "a"),
         (operator.truediv, Vector2D(1, 2), Vector2D(4, 5)),
     ],
