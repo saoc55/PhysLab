@@ -127,6 +127,22 @@ def test_drag_settings():
     assert tuple(gens) == ("weight", "drag")
 
 
+@pytest.mark.parametrize(
+    "parameter, value, expected",
+    [
+        ("v0", 20, (-1, -1, 44.852, 11.213)),
+        ("v0", 0, (-1, -1, 5, 3)),
+        ("g", 0, (-1, -1, 20, 12)),
+    ],
+)
+def test_view_bounds(parameter, value, expected):
+    scenario = ProjectileScenario()
+    values = scenario.default_values()
+
+    values[parameter] = value
+    assert scenario.view_bounds(values) == pytest.approx(expected, abs=1e-3)
+
+
 # --- AC7 ---
 def test_launch_state():
     scenario = ProjectileScenario()
@@ -142,6 +158,26 @@ def test_launch_state():
     assert ball.position.y == 0
     assert ball.velocity.x == pytest.approx(14.142, abs=1e-3)
     assert ball.velocity.y == pytest.approx(14.142, abs=1e-3)
+
+
+@pytest.mark.parametrize(
+    "parameter, value, expected",
+    [
+        ("v0", 20, [("analytic range", "40.775 m"), ("analytic apex", "10.194 m")]),
+        (
+            "g",
+            0,
+            [("analytic range", "none (g = 0)"), ("analytic apex", "none (g = 0)")],
+        ),
+    ],
+)
+def test_readouts(parameter, value, expected):
+    scenario = ProjectileScenario()
+    values = scenario.default_values()
+    values[parameter] = value
+
+    world = scenario.build(values)
+    assert scenario.readouts(world) == expected
 
 
 # --- AC8 ---
