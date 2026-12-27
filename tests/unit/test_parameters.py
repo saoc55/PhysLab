@@ -29,12 +29,12 @@ def test_parameter_validation_pos(
 @pytest.mark.parametrize(
     "key, label, unit, minimum, maximum, default, step, kind",
     [
-        ("v0", "Launch speed", "m/s", 21, 50, 20, 0.5, "slider"),
-        ("v0", "Launch speed", "m/s", 0, 19, 20, 0.5, "slider"),
+        ("v0", "Launch speed", "m/s", 0, 50, 51, 0.5, "slider"),
+        ("v0", "Launch speed", "m/s", 0, 50, -1, 0.5, "slider"),
         ("v0", "Launch speed", "m/s", 0, 50, 20, 0, "slider"),
-        ("v0", "Launch speed", "m/s", 0, 50, 20, -1, "slider"),
-        ("v0", "Launch speed", "m/s", 0, 50, 20, -1, "Slider"),
-        ("v0", "Launch speed", "m/s", 0, 50, 20, 0.5, "kind"),
+        ("v0", "Launch speed", "m/s", 0, 50, 20, -0.5, "slider"),
+        ("v0", "Launch speed", "m/s", 0, 50, 20, 0.5, "switch"),
+        ("v0", "Launch speed", "m/s", 0, 50, 20, 0.5, "Slider"),
     ],
 )
 def test_parameter_validation_neg(
