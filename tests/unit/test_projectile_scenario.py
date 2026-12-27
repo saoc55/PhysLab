@@ -167,7 +167,7 @@ def test_launch_state():
         (
             "g",
             0,
-            [("analytic range", "none (g = 0)"), ("analytic apex", "none (g = 0)")]
+            [("analytic range", "none (g = 0)"), ("analytic apex", "none (g = 0)")],
         ),
     ],
 )
